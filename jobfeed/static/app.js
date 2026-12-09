@@ -10,6 +10,7 @@ const totalCount = document.querySelector("#total-count");
 
 let latestRequest = 0;
 let searchTimer;
+let cityOptionsLoaded = false;
 
 function formatDate(value) {
   const date = new Date(`${value}T00:00:00`);
@@ -51,8 +52,10 @@ function makeJobCard(job) {
 
   const city = document.createElement("span");
   city.className = "detail-pill";
-  city.innerHTML = '<span aria-hidden="true">⌖</span>';
-  city.append(document.createTextNode(job.city));
+  const locationIcon = document.createElement("span");
+  locationIcon.setAttribute("aria-hidden", "true");
+  locationIcon.textContent = "⌖";
+  city.append(locationIcon, document.createTextNode(job.city));
 
   const experience = document.createElement("span");
   experience.className = "detail-pill experience-pill";
@@ -64,19 +67,39 @@ function makeJobCard(job) {
 
   const badge = document.createElement("span");
   badge.className = "fresher-badge";
-  badge.innerHTML = '<span aria-hidden="true">✳</span> FRESHER FRIENDLY';
+  const badgeIcon = document.createElement("span");
+  badgeIcon.setAttribute("aria-hidden", "true");
+  badgeIcon.textContent = "✳";
+  badge.append(badgeIcon, document.createTextNode(" FRESHER FRIENDLY"));
 
   const apply = document.createElement("a");
   apply.className = "apply-link";
-  apply.href = job.url;
-  apply.target = "_blank";
-  apply.rel = "noopener noreferrer";
-  apply.textContent = "View role";
-  apply.setAttribute("aria-label", `View ${job.title} at ${job.company}`);
+  const applyUrl = safeJobUrl(job.url);
+  if (applyUrl) {
+    apply.href = applyUrl;
+    apply.target = "_blank";
+    apply.rel = "noopener noreferrer";
+    apply.textContent = "View role";
+    apply.setAttribute("aria-label", `View ${job.title} at ${job.company}`);
+  } else {
+    apply.textContent = "Link unavailable";
+    apply.setAttribute("aria-disabled", "true");
+  }
 
   footer.append(badge, apply);
   card.append(top, title, company, details, footer);
   return card;
+}
+
+function safeJobUrl(value) {
+  if (typeof value !== "string") return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : null;
+  } catch (error) {
+    if (error instanceof TypeError) return null;
+    throw error;
+  }
 }
 
 function showJobs(jobs) {
@@ -87,6 +110,7 @@ function showJobs(jobs) {
 }
 
 function populateCities(jobs) {
+  if (cityOptionsLoaded) return;
   const cities = [...new Set(jobs.map((job) => job.city))].sort((a, b) => a.localeCompare(b));
   for (const city of cities) {
     const option = document.createElement("option");
@@ -94,6 +118,7 @@ function populateCities(jobs) {
     option.textContent = city;
     cityFilter.append(option);
   }
+  cityOptionsLoaded = true;
 }
 
 async function loadJobs() {
@@ -113,12 +138,13 @@ async function loadJobs() {
     });
     if (!response.ok) throw new Error(`Request failed (${response.status})`);
     const jobs = await response.json();
-    if (requestId !== latestRequest) return;
-
-    if (requestId === 1) {
+    if (!Array.isArray(jobs)) throw new Error("The server returned an invalid job list");
+    if (params.size === 0 && !cityOptionsLoaded) {
       populateCities(jobs);
       totalCount.textContent = jobs.length;
     }
+    if (requestId !== latestRequest) return;
+
     showJobs(jobs);
   } catch (error) {
     if (requestId !== latestRequest) return;
@@ -131,6 +157,7 @@ async function loadJobs() {
 }
 
 function scheduleSearch() {
+  latestRequest += 1;
   window.clearTimeout(searchTimer);
   searchTimer = window.setTimeout(loadJobs, 220);
 }
