@@ -660,8 +660,7 @@ h1 span {
 
 @media (max-width: 700px) {
   .hero-art {
-    right: -185px;
-    opacity: .43;
+    display: none;
   }
 
   .hero-copy {
