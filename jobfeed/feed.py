@@ -13,11 +13,14 @@ def normalize_city(city):
 
 def min_years(experience):
     """Smallest number of years a post accepts. 'Fresher'/'Internship' = 0."""
+    if not isinstance(experience, str):
+        return None
     e = experience.lower()
     if "fresher" in e or "intern" in e:
         return 0
-    nums = re.findall(r"\d+", e)
-    return min(map(int, nums)) if nums else None
+    nums = re.findall(r"\d+(?:\.\d+)?", e)
+    values = [float(n) if "." in n else int(n) for n in nums]
+    return min(values) if values else None
 
 def is_fresher(job):
     """A post is for freshers if it accepts 0 or 1 years."""
