@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f2">
+    <title>Firststep — early-career jobs</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Firststep home">
+        <span class="brand-mark" aria-hidden="true">f.</span>
+        <span>firststep<span class="brand-period">.</span></span>
+      </a>
+      <span class="header-note"><span class="online-dot"></span> A better first step</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> MADE FOR WHAT'S NEXT</p>
+          <h1 id="hero-title">Your first job<br>starts <span>somewhere.</span></h1>
+          <p class="hero-description">Find a role that meets you where you are. Real momentum, one good opportunity at a time.</p>
+          <div class="hero-facts">
+            <div class="hero-fact">
+              <span class="fact-icon" aria-hidden="true">✳</span>
+              <span><strong id="total-count">—</strong> fresher-friendly roles</span>
+            </div>
+            <span class="fact-divider" aria-hidden="true"></span>
+            <div class="hero-fact">
+              <span class="fact-icon fact-icon-lime" aria-hidden="true">↗</span>
+              <span>0–1 years experience</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-sun"></div>
+          <div class="art-card">
+            <span class="art-card-label">YOUR NEXT CHAPTER</span>
+            <span class="art-card-title">Start here<span>.</span></span>
+            <span class="art-card-arrow">↗</span>
+          </div>
+          <span class="art-spark spark-one">✳</span>
+          <span class="art-spark spark-two">✳</span>
+        </div>
+      </section>
+
+      <section class="search-panel" aria-label="Filter jobs">
+        <label class="filter-field role-field" for="role-search">
+          <span class="field-label">WHAT ARE YOU LOOKING FOR?</span>
+          <span class="input-shell">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle>
+              <path d="m16 16 4.5 4.5"></path>
+            </svg>
+            <input id="role-search" type="search" placeholder="Try “data analyst”" autocomplete="off">
+          </span>
+        </label>
+        <label class="filter-field city-field" for="city-filter">
+          <span class="field-label">WHERE?</span>
+          <span class="input-shell">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 10.2c0 5.2-7 11-7 11s-7-5.8-7-11a7 7 0 1 1 14 0Z"></path>
+              <circle cx="12" cy="10" r="2.2"></circle>
+            </svg>
+            <select id="city-filter">
+              <option value="">All cities</option>
+            </select>
+          </span>
+        </label>
+        <button class="reset-button" id="reset-filters" type="button">Clear filters</button>
+      </section>
+
+      <section class="jobs-section" aria-labelledby="jobs-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow section-eyebrow">THE GOOD STUFF</p>
+            <h2 id="jobs-title">Roles to get you going<span>.</span></h2>
+          </div>
+          <p class="result-count" id="result-count" aria-live="polite">Finding your next step…</p>
+        </div>
+
+        <p class="feed-message" id="feed-message" role="status" aria-live="polite" hidden></p>
+        <div class="job-list" id="job-list"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">⌕</span>
+          <h3>No roles match just yet</h3>
+          <p>Try another title or clear the city filter to see more opportunities.</p>
+          <button class="text-button" id="empty-reset" type="button">Show all roles <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="/" aria-label="Firststep home">
+        <span class="brand-mark" aria-hidden="true">f.</span>
+        <span>firststep<span class="brand-period">.</span></span>
+      </a>
+      <p>Made for the beginning of something good.</p>
+      <span class="fictional-note">Demo listings are fictional.</span>
+    </footer>
+  </body>
+</html>
