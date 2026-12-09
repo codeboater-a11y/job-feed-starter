@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: job-feed-starter
+    runtime: docker
+    plan: free
+    healthCheckPath: /jobs
